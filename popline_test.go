@@ -127,6 +127,19 @@ func TestScalarRoundtrip(t *testing.T) {
 	}
 }
 
+
+func TestNestedContainerSerialization(t *testing.T) {
+    arr := NewArray()
+    arr.AddToArray(NewInt(1))
+    obj := NewObject()
+    obj.AddToObject("b", NewInt(2))
+    arr.AddToArray(obj)
+    arr.AddToArray(NewInt(3))
+    out := Marshal(arr)
+    want := "[\n1\n{\nb: 2 1\n3 1\n"
+    if out != want { t.Fatalf("serialization mismatch\ngot: %q\nwant: %q", out, want) }
+}
+
 // ═══════════════ Real Data Consistency ═══════════════
 
 func TestRealDataConsistency(t *testing.T) {
